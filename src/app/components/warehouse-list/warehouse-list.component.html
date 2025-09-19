@@ -1,0 +1,12 @@
+<div>
+  <button (click)="goNew()">Nuevo almacén</button>
+  <button (click)="refresh()">Refrescar</button>
+  <div *ngIf="loading">Cargando...</div>
+  <div *ngIf="error" class="error">{{error}}</div>
+  <ul>
+    <li *ngFor="let w of warehouses">
+      <strong>{{w.name}}</strong> ({{w.family}}) - size: {{w.size}}
+      <button (click)="view(w.id)">Ver</button>
+    </li>
+  </ul>
+</div>

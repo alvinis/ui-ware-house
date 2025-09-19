@@ -1,0 +1,13 @@
+<div>
+  <h3>Nuevo almacén</h3>
+  <label>Nombre: <input [(ngModel)]="model.name" /></label><br/>
+  <label>Familia:
+    <select [(ngModel)]="model.family">
+      <option value="EST">EST</option>
+      <option value="ROB">ROB</option>
+    </select>
+  </label><br/>
+  <label>Tamaño: <input type="number" [(ngModel)]="model.size" min="1" /></label><br/>
+  <button (click)="save()" [disabled]="saving">Guardar</button>
+  <div *ngIf="error">{{error}}</div>
+</div>

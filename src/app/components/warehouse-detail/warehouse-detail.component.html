@@ -1,0 +1,20 @@
+<div *ngIf="warehouse">
+  <h3>{{warehouse.name}}</h3>
+  <p>Family: {{warehouse.family}} size: {{warehouse.size}}</p>
+  <button (click)="back()">Volver</button>
+
+  <h4>Racks</h4>
+  <ul><li *ngFor="let r of warehouse.racks">{{r.type}} - {{r.code || '---'}} <button (click)="deleteRack(r.id)">Eliminar</button></li></ul>
+
+  <h4>Añadir Rack</h4>
+  <select [(ngModel)]="newType">
+    <option *ngFor="let t of ['A','B','C','D']" [value]="t">{{t}}</option>
+  </select>
+  <button (click)="addRack()">Añadir</button>
+
+  <h4>Permutaciones</h4>
+  <button (click)="loadPermutations()">Calcular</button>
+  <ul><li *ngFor="let p of permutations">{{p}}</li></ul>
+
+  <div *ngIf="error" class="error">{{error}}</div>
+</div>
